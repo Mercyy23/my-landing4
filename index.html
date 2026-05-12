@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONPEAK РЕНОВАЦИЯ — Премиальный ремонт домов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: {
+              900: '#0d0d0d',
+              800: '#1a1a1a',
+              700: '#2a2a2a',
+              600: '#3a3a3a',
+              500: '#4a4a4a',
+            },
+            accent: {
+              400: '#FFD600',
+              500: '#FFC300',
+              600: '#E6B000',
+            },
+          },
+          fontFamily: {
+            heading: ['"Inter"', 'system-ui', 'sans-serif'],
+            body: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(13,13,13,0.92) 0%, rgba(26,26,26,0.85) 50%, rgba(13,13,13,0.95) 100%),
+        url('https://images.unsplash.com/photo-1503387762-592deb583434?w=1920&q=80') center/cover no-repeat;
+    }
+
+    .accent-bar {
+      background: repeating-linear-gradient(
+        -45deg,
+        #FFD600,
+        #FFD600 10px,
+        #1a1a1a 10px,
+        #1a1a1a 20px
+      );
+    }
+
+    .form-sticky {
+      position: sticky;
+      top: 100px;
+    }
+
+    @media (max-width: 1023px) {
+      .form-sticky {
+        position: relative;
+        top: auto;
+      }
+    }
+
+    .before-after-slider {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .before-after-slider .before-img {
+      filter: grayscale(0.3) brightness(0.85);
+    }
+
+    .before-after-slider .after-img {
+      filter: saturate(1.1) brightness(1.05);
+    }
+
+    .step-connector {
+      background: repeating-linear-gradient(
+        90deg,
+        #FFD600 0px,
+        #FFD600 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      height: 2px;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.5s ease-out forwards;
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .success-overlay {
+      backdrop-filter: blur(8px);
+      background: rgba(13, 13, 13, 0.7);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #FFD600;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1a1a1a; }
+    ::-webkit-scrollbar-thumb { background: #FFD600; border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-charcoal-900 text-white antialiased">
+
+  <!-- ========== НАВИГАЦИЯ ========== -->
+  <nav class="fixed top-0 left-0 w-full z-50 bg-charcoal-900/95 backdrop-blur-md border-b border-charcoal-600/50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-accent-400 flex items-center justify-center">
+          <svg class="w-6 h-6 text-charcoal-900" fill="currentColor" viewBox="0 0 24 24"><path d="M13.783 2.327L19.07 12l-5.287 9.673H2.713L8 12 2.713 2.327h11.07zM8 12l-4.567 8.36h9.134L17.134 12 12.567 3.64H3.433L8 12z"/></svg>
+        </div>
+        <div>
+          <span class="text-lg font-black tracking-tight text-white">IRONPEAK</span>
+          <span class="text-accent-400 font-black tracking-tight text-lg ml-1">РЕНОВАЦИЯ</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+        <a href="#expertise" class="text-gray-400 hover:text-accent-400 transition-colors">ЭКСПЕРТИЗА</a>
+        <a href="#process" class="text-gray-400 hover:text-accent-400 transition-colors">ПРОЦЕСС</a>
+        <a href="#gallery" class="text-gray-400 hover:text-accent-400 transition-colors">РЕЗУЛЬТАТЫ</a>
+        <a href="#contact" class="bg-accent-400 text-charcoal-900 px-5 py-2.5 font-bold hover:bg-accent-500 transition-colors">РАСЧЁТ СТОИМОСТИ</a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-white">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-charcoal-600/50 bg-charcoal-900">
+      <div class="px-6 py-4 flex flex-col gap-4 text-sm font-medium">
+        <a href="#expertise" class="text-gray-400 hover:text-accent-400 py-2">ЭКСПЕРТИЗА</a>
+        <a href="#process" class="text-gray-400 hover:text-accent-400 py-2">ПРОЦЕСС</a>
+        <a href="#gallery" class="text-gray-400 hover:text-accent-400 py-2">РЕЗУЛЬТАТЫ</a>
+        <a href="#contact" class="bg-accent-400 text-charcoal-900 px-5 py-2.5 font-bold text-center hover:bg-accent-500">РАСЧЁТ СТОИМОСТИ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== ГЕРОЙ ========== -->
+  <section class="hero-bg min-h-screen flex items-center pt-20 relative">
+    <div class="accent-bar h-1.5 w-full absolute top-0 left-0"></div>
+    <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-5 gap-12 lg:gap-16 items-start py-12 lg:py-0">
+      <div class="lg:col-span-3 pt-8 lg:pt-16">
+        <div class="inline-flex items-center gap-2 bg-accent-400/10 border border-accent-400/30 px-4 py-1.5 mb-8">
+          <div class="w-2 h-2 bg-accent-400 rounded-full animate-pulse"></div>
+          <span class="text-accent-400 text-xs font-bold tracking-widest uppercase">Лицензия и страховка — 20+ лет опыта</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black leading-[0.95] tracking-tight mb-6">
+          МЫ НЕ ПРОСТО<br />
+          <span class="text-accent-400">РЕМОНТИРУЕМ.</span><br />
+          МЫ <span class="relative inline-block">
+            ТРАНСФОРМИРУЕМ
+            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 8" fill="none"><path d="M0 6C50 0 150 0 200 6" stroke="#FFD600" stroke-width="3"/></svg>
+          </span>
+        </h1>
+
+        <p class="text-gray-400 text-lg lg:text-xl max-w-xl leading-relaxed mb-10">
+          Премиальный ремонт квартир и домов, который повышает стоимость недвижимости и переопределяет ваш жизненный опыт. От замысла до сдачи — с хирургической точностью.
+        </p>
+
+        <div class="flex flex-wrap gap-6 mb-12">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-accent-400 flex items-center justify-center">
+              <span class="text-charcoal-900 font-black text-lg">500+</span>
+            </div>
+            <div>
+              <div class="text-white font-bold text-sm">Проектов</div>
+              <div class="text-gray-500 text-xs">Завершено</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-accent-400 flex items-center justify-center">
+              <span class="text-charcoal-900 font-black text-lg">4.9</span>
+            </div>
+            <div>
+              <div class="text-white font-bold text-sm">Рейтинг</div>
+              <div class="text-gray-500 text-xs">Отзывы клиентов</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-accent-400 flex items-center justify-center">
+              <span class="text-charcoal-900 font-black text-sm">24ч</span>
+            </div>
+            <div>
+              <div class="text-white font-bold text-sm">Отклик</div>
+              <div class="text-gray-500 text-xs">Гарантирован</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="flex -space-x-3">
+            <div class="w-10 h-10 rounded-full bg-charcoal-600 border-2 border-charcoal-800 flex items-center justify-center text-xs font-bold text-accent-400">АИ</div>
+            <div class="w-10 h-10 rounded-full bg-charcoal-600 border-2 border-charcoal-800 flex items-center justify-center text-xs font-bold text-accent-400">МК</div>
+            <div class="w-10 h-10 rounded-full bg-charcoal-600 border-2 border-charcoal-800 flex items-center justify-center text-xs font-bold text-accent-400">СР</div>
+            <div class="w-10 h-10 rounded-full bg-charcoal-600 border-2 border-charcoal-800 flex items-center justify-center text-xs font-bold text-accent-400">+</div>
+          </div>
+          <div class="text-sm">
+            <div class="text-white font-semibold">Нам доверяют 500+ домовладельцев</div>
+            <div class="flex text-accent-400">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Липкая форма захвата -->
+      <div class="lg:col-span-2 form-sticky">
+        <div class="bg-charcoal-800 border border-charcoal-600 p-8 lg:p-10 relative">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-accent-400"></div>
+          <h3 class="text-xl font-bold mb-1">Бесплатная смета</h3>
+          <p class="text-gray-500 text-sm mb-6">Ответ в течение 24 часов — без обязательств</p>
+
+          <form id="heroForm" action="https://formspree.io/f/xdabbwny" method="POST" class="space-y-4">
+            <div>
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">ФИО *</label>
+              <input type="text" name="name" required placeholder="Иванов Иван Иванович"
+                class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Email *</label>
+              <input type="email" name="email" required placeholder="ivan@example.com"
+                class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Телефон</label>
+              <input type="tel" name="phone" placeholder="+7 (999) 000-00-00"
+                class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Тип проекта</label>
+              <select name="project_type"
+                class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white text-sm transition-all">
+                <option value="">Выберите услугу</option>
+                <option value="kitchen">Ремонт кухни</option>
+                <option value="bathroom">Ремонт ванной</option>
+                <option value="basement">Отделка подвала</option>
+                <option value="addition">Пристройка к дому</option>
+                <option value="full">Капитальный ремонт</option>
+                <option value="other">Другое</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">О проекте</label>
+              <textarea name="message" rows="3" placeholder="Кратко опишите ваши цели ремонта..."
+                class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all resize-none"></textarea>
+            </div>
+            <button type="submit"
+              class="w-full bg-accent-400 text-charcoal-900 font-bold py-4 text-sm tracking-wider uppercase hover:bg-accent-500 transition-all active:scale-[0.98]">
+              Получить расчёт →
+            </button>
+            <p class="text-gray-600 text-xs text-center">🔒 Ваши данные на 100% защищены</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== НАША ЭКСПЕРТИЗА ========== -->
+  <section id="expertise" class="py-24 lg:py-32 bg-charcoal-800 relative">
+    <div class="accent-bar h-1.5 w-full absolute top-0 left-0"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-accent-400 text-xs font-bold tracking-[0.3em] uppercase">Что мы гарантируем</span>
+        <h2 class="text-3xl lg:text-5xl font-black mt-4 mb-6">НАША <span class="text-accent-400">ЭКСПЕРТИЗА</span></h2>
+        <div class="w-16 h-1 bg-accent-400 mx-auto mb-6"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg">Каждый проект получает полный ресурс наших профильных команд — никаких сокращений, никаких компромиссов, никаких отговорек.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-charcoal-900 border border-charcoal-600/50 p-8 group hover:border-accent-400/50 transition-all duration-300">
+          <div class="w-14 h-14 bg-accent-400/10 flex items-center justify-center mb-6 group-hover:bg-accent-400/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+          </div>
+          <h4 class="text-white font-bold text-lg mb-3">Ремонт кухонь</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Индивидуальные гарнитуры, столешницы из премиальных материалов и планировки открытого типа — для вашей реальной жизни.</p>
+          <div class="w-8 h-0.5 bg-accent-400 mt-6 group-hover:w-16 transition-all duration-300"></div>
+        </div>
+
+        <div class="bg-charcoal-900 border border-charcoal-600/50 p-8 group hover:border-accent-400/50 transition-all duration-300">
+          <div class="w-14 h-14 bg-accent-400/10 flex items-center justify-center mb-6 group-hover:bg-accent-400/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h4 class="text-white font-bold text-lg mb-3">Ремонт ванных</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Спальские покрытия, гидроизоляция на десятилетия, сантехника, которая превращает рутину в ритуал.</p>
+          <div class="w-8 h-0.5 bg-accent-400 mt-6 group-hover:w-16 transition-all duration-300"></div>
+        </div>
+
+        <div class="bg-charcoal-900 border border-charcoal-600/50 p-8 group hover:border-accent-400/50 transition-all duration-300">
+          <div class="w-14 h-14 bg-accent-400/10 flex items-center justify-center mb-6 group-hover:bg-accent-400/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h4 class="text-white font-bold text-lg mb-3">Отделка подвалов</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Превращаем мёртвое пространство в жилое — домашние кинотеатры, спортзалы, квартиры и комнаты с климат-контролем.</p>
+          <div class="w-8 h-0.5 bg-accent-400 mt-6 group-hover:w-16 transition-all duration-300"></div>
+        </div>
+
+        <div class="bg-charcoal-900 border border-charcoal-600/50 p-8 group hover:border-accent-400/50 transition-all duration-300">
+          <div class="w-14 h-14 bg-accent-400/10 flex items-center justify-center mb-6 group-hover:bg-accent-400/20 transition-colors">
+            <svg class="w-7 h-7 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.384 3.183A1.126 1.126 0 014.83 17.25V6.75a1.126 1.126 0 01.958-1.103l5.384-3.183a1.126 1.126 0 011.327 0l5.384 3.183a1.126 1.126 0 01.958 1.103v10.5a1.126 1.126 0 01-.958 1.103l-5.384 3.183a1.126 1.126 0 01-1.327 0zM12 7.5v9"/></svg>
+          </div>
+          <h4 class="text-white font-bold text-lg mb-3">Капитальный ремонт</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Полная трансформация дома под ключ — конструктив, инженерия и эстетика — по одному договору.</p>
+          <div class="w-8 h-0.5 bg-accent-400 mt-6 group-hover:w-16 transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <div class="mt-16 grid sm:grid-cols-3 gap-8 border-t border-charcoal-600/50 pt-16">
+        <div class="text-center">
+          <div class="text-4xl font-black text-accent-400 mb-2">100%</div>
+          <div class="text-white font-semibold">Соответствие нормам</div>
+          <div class="text-gray-500 text-sm">Каждый проект — с разрешениями и приёмкой</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-black text-accent-400 mb-2">5 лет</div>
+          <div class="text-white font-semibold">Гарантия на работы</div>
+          <div class="text-gray-500 text-sm">Письменная гарантия на все работы</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl font-black text-accent-400 mb-2">0 ₽</div>
+          <div class="text-white font-semibold">Скрытых платежей</div>
+          <div class="text-gray-500 text-sm">Прозрачные договоры с фиксированной ценой</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== РАБОЧИЙ ПРОЦЕСС ========== -->
+  <section id="process" class="py-24 lg:py-32 bg-charcoal-900">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-accent-400 text-xs font-bold tracking-[0.3em] uppercase">Как мы работаем</span>
+        <h2 class="text-3xl lg:text-5xl font-black mt-4 mb-6">НАШ <span class="text-accent-400">ПРОЦЕСС</span></h2>
+        <div class="w-16 h-1 bg-accent-400 mx-auto mb-6"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg">Обкатанная методология, отточенная на 500+ проектах. Предсказуемые сроки, прозрачные цены, ноль хаоса.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-4 gap-8 relative">
+        <div class="hidden lg:block absolute top-14 left-[12.5%] right-[12.5%] step-connector"></div>
+
+        <div class="relative text-center lg:text-left">
+          <div class="w-14 h-14 bg-accent-400 text-charcoal-900 flex items-center justify-center text-2xl font-black mx-auto lg:mx-0 mb-6 relative z-10">1</div>
+          <h4 class="text-white font-bold text-lg mb-3">Консультация</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Выезд на объект, определение объёма, согласование бюджета. Сначала слушаем — потом планируем.</p>
+          <div class="text-accent-400 text-xs font-bold mt-4 tracking-wider uppercase">День 1</div>
+        </div>
+
+        <div class="relative text-center lg:text-left">
+          <div class="w-14 h-14 bg-accent-400 text-charcoal-900 flex items-center justify-center text-2xl font-black mx-auto lg:mx-0 mb-6 relative z-10">2</div>
+          <h4 class="text-white font-bold text-lg mb-3">Дизайн и чертежи</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Архитектурные планы, 3D-визуализации, подбор материалов. Вы утверждаете всё до первого гвоздя.</p>
+          <div class="text-accent-400 text-xs font-bold mt-4 tracking-wider uppercase">Неделя 1–2</div>
+        </div>
+
+        <div class="relative text-center lg:text-left">
+          <div class="w-14 h-14 bg-accent-400 text-charcoal-900 flex items-center justify-center text-2xl font-black mx-auto lg:mx-0 mb-6 relative z-10">3</div>
+          <h4 class="text-white font-bold text-lg mb-3">Строительство</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Выделенная бригада, ежедневные отчёты, руководитель проекта на объекте. Вы отслеживаете каждый этап онлайн.</p>
+          <div class="text-accent-400 text-xs font-bold mt-4 tracking-wider uppercase">Неделя 3–8</div>
+        </div>
+
+        <div class="relative text-center lg:text-left">
+          <div class="w-14 h-14 bg-accent-400 text-charcoal-900 flex items-center justify-center text-2xl font-black mx-auto lg:mx-0 mb-6 relative z-10">4</div>
+          <h4 class="text-white font-bold text-lg mb-3">Финальная сдача</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">Приёмка по чек-листу, профессиональная уборка, ваш формальный подпись. Не уходим, пока вы не будете в восторге.</p>
+          <div class="text-accent-400 text-xs font-bold mt-4 tracking-wider uppercase">Неделя 8–9</div>
+        </div>
+      </div>
+
+      <div class="mt-16 bg-charcoal-800 border border-charcoal-600/50 p-8 lg:p-10 grid lg:grid-cols-3 gap-8">
+        <div class="flex items-start gap-4">
+          <svg class="w-6 h-6 text-accent-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <div class="text-white font-bold text-sm">Договоры с фиксированной ценой</div>
+            <div class="text-gray-500 text-sm">Цена в смете = цена к оплате. Точка.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <svg class="w-6 h-6 text-accent-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <div class="text-white font-bold text-sm">Ежедневные отчёты</div>
+            <div class="text-gray-500 text-sm">Фото и обновления на ваш телефон каждый вечер.</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <svg class="w-6 h-6 text-accent-400 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>
+            <div class="text-white font-bold text-sm">Гарантия чистоты</div>
+            <div class="text-gray-500 text-sm">Оставляем вашу территорию безупречной каждый день.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ГАЛЕРЕЯ ДО / ПОСЛЕ ========== -->
+  <section id="gallery" class="py-24 lg:py-32 bg-charcoal-800 relative">
+    <div class="accent-bar h-1.5 w-full absolute top-0 left-0"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-accent-400 text-xs font-bold tracking-[0.3em] uppercase">Результаты говорят сами</span>
+        <h2 class="text-3xl lg:text-5xl font-black mt-4 mb-6">ДО <span class="text-accent-400">&</span> ПОСЛЕ</h2>
+        <div class="w-16 h-1 bg-accent-400 mx-auto mb-6"></div>
+        <p class="text-gray-400 max-w-2xl mx-auto text-lg">Разница говорит сама за себя. Это реальные проекты — реальные трансформации — сданные в срок и в бюджет.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="group">
+          <div class="grid grid-cols-2 gap-1 relative">
+            <div class="before-after-slider aspect-[4/3] bg-charcoal-700 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-charcoal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              </div>
+              <div class="absolute top-3 left-3 bg-charcoal-900/80 text-gray-400 text-[10px] font-bold px-2 py-1 tracking-wider uppercase">До</div>
+            </div>
+            <div class="before-after-slider aspect-[4/3] bg-charcoal-600 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-accent-400/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              </div>
+              <div class="absolute top-3 left-3 bg-accent-400 text-charcoal-900 text-[10px] font-bold px-2 py-1 tracking-wider uppercase">После</div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <h5 class="text-white font-bold text-sm">Кухня — полный капитальный ремонт</h5>
+            <p class="text-gray-500 text-xs mt-1">Москва · 8 недель · 5 200 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="grid grid-cols-2 gap-1 relative">
+            <div class="before-after-slider aspect-[4/3] bg-charcoal-700 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-charcoal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              </div>
+              <div class="absolute top-3 left-3 bg-charcoal-900/80 text-gray-400 text-[10px] font-bold px-2 py-1 tracking-wider uppercase">До</div>
+            </div>
+            <div class="before-after-slider aspect-[4/3] bg-charcoal-600 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-accent-400/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              </div>
+              <div class="absolute top-3 left-3 bg-accent-400 text-charcoal-900 text-[10px] font-bold px-2 py-1 tracking-wider uppercase">После</div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <h5 class="text-white font-bold text-sm">Ванная — переоборудование под спа</h5>
+            <p class="text-gray-500 text-xs mt-1">Санкт-Петербург · 5 недель · 2 800 000 ₽</p>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="grid grid-cols-2 gap-1 relative">
+            <div class="before-after-slider aspect-[4/3] bg-charcoal-700 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-charcoal-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              </div>
+              <div class="absolute top-3 left-3 bg-charcoal-900/80 text-gray-400 text-[10px] font-bold px-2 py-1 tracking-wider uppercase">До</div>
+            </div>
+            <div class="before-after-slider aspect-[4/3] bg-charcoal-600 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <svg class="w-10 h-10 text-accent-400/40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0022.5 18.75V5.25A2.25 2.25 0 0020.25 3H3.75A2.25 2.25 0 001.5 5.25v13.5A2.25 2.25 0 003.75 21z"/></svg>
+              </div>
+              <div class="absolute top-3 left-3 bg-accent-400 text-charcoal-900 text-[10px] font-bold px-2 py-1 tracking-wider uppercase">После</div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <h5 class="text-white font-bold text-sm">Подвал — полная отделка с баром</h5>
+            <p class="text-gray-500 text-xs mt-1">Казань · 6 недель · 3 500 000 ₽</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="#contact" class="inline-flex items-center gap-2 bg-accent-400 text-charcoal-900 font-bold px-8 py-4 text-sm tracking-wider uppercase hover:bg-accent-500 transition-all">
+          Начать трансформацию
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== КОНТАКТЫ ========== -->
+  <section id="contact" class="py-24 lg:py-32 bg-charcoal-900 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <div>
+          <span class="text-accent-400 text-xs font-bold tracking-[0.3em] uppercase">Свяжитесь с нами</span>
+          <h2 class="text-3xl lg:text-5xl font-black mt-4 mb-6">ПОСТРОИМ <span class="text-accent-400">ВМЕСТЕ</span></h2>
+          <div class="w-16 h-1 bg-accent-400 mb-8"></div>
+          <p class="text-gray-400 text-lg leading-relaxed mb-12">Готовы начать ремонт? Обратитесь за бесплатной консультацией. Никакого давления, никакой агрессивной продажи — только честный экспертный совет.</p>
+
+          <div class="space-y-8">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-accent-400/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-white font-bold">Посетите наш шоурум</div>
+                <div class="text-gray-500 text-sm">ул. Строителей, 1200, офис 400<br />Москва, 127055</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-accent-400/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              </div>
+              <div>
+                <div class="text-white font-bold">Звоните напрямую</div>
+                <div class="text-gray-500 text-sm">+7 (495) 555-01-42<br />Пн–Пт 7:00–18:00, Сб 9:00–14:00</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-accent-400/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              </div>
+              <div>
+                <div class="text-white font-bold">Напишите нам</div>
+                <div class="text-gray-500 text-sm">info@ironpeak.ru<br />Ответ в течение 24 часов — гарантировано</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 p-6 bg-charcoal-800 border-l-4 border-accent-400">
+            <div class="flex items-center gap-3 mb-2">
+              <svg class="w-5 h-5 text-accent-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span class="text-white font-bold text-sm">Ограниченная доступность</span>
+            </div>
+            <p class="text-gray-500 text-sm">Мы берём не более 4 новых проектов в месяц для поддержания стандарта качества. Текущая доступность: <span class="text-accent-400 font-bold">2 места</span> в этом квартале.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="bg-charcoal-800 border border-charcoal-600/50 p-8 lg:p-10 relative">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-accent-400"></div>
+            <h3 class="text-xl font-bold mb-1">Отправьте заявку</h3>
+            <p class="text-gray-500 text-sm mb-6">Ответим в течение 24 часов с предварительной оценкой.</p>
+
+            <form id="contactForm" action="https://formspree.io/f/xdabbwny" method="POST" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Имя *</label>
+                  <input type="text" name="first_name" required placeholder="Иван"
+                    class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+                </div>
+                <div>
+                  <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Фамилия *</label>
+                  <input type="text" name="last_name" required placeholder="Иванов"
+                    class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+                </div>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Email *</label>
+                <input type="email" name="email" required placeholder="ivan@example.com"
+                  class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Телефон *</label>
+                <input type="tel" name="phone" required placeholder="+7 (999) 000-00-00"
+                  class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Нужная услуга</label>
+                <select name="service"
+                  class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white text-sm transition-all">
+                  <option value="">Выберите услугу</option>
+                  <option value="kitchen">Ремонт кухни</option>
+                  <option value="bathroom">Ремонт ванной</option>
+                  <option value="basement">Отделка подвала</option>
+                  <option value="addition">Пристройка к дому</option>
+                  <option value="full">Капитальный ремонт</option>
+                  <option value="other">Другое</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Бюджет</label>
+                <select name="budget"
+                  class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white text-sm transition-all">
+                  <option value="">Укажите диапазон</option>
+                  <option value="1-3M">1 000 000 – 3 000 000 ₽</option>
+                  <option value="3-6M">3 000 000 – 6 000 000 ₽</option>
+                  <option value="6-12M">6 000 000 – 12 000 000 ₽</option>
+                  <option value="12M+">12 000 000+ ₽</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 block">Детали проекта *</label>
+                <textarea name="message" required rows="4" placeholder="Опишите ваше видение ремонта, сроки и особые требования..."
+                  class="w-full bg-charcoal-900 border border-charcoal-600 px-4 py-3 text-white placeholder:text-gray-600 text-sm transition-all resize-none"></textarea>
+              </div>
+              <button type="submit"
+                class="w-full bg-accent-400 text-charcoal-900 font-bold py-4 text-sm tracking-wider uppercase hover:bg-accent-500 transition-all active:scale-[0.98]">
+                Отправить заявку →
+              </button>
+              <p class="text-gray-600 text-xs text-center">🔒 Ваши данные на 100% защищены</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ПОДВАЛ ========== -->
+  <footer class="bg-charcoal-900 border-t border-charcoal-600/30 py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 bg-accent-400 flex items-center justify-center">
+            <svg class="w-5 h-5 text-charcoal-900" fill="currentColor" viewBox="0 0 24 24"><path d="M13.783 2.327L19.07 12l-5.287 9.673H2.713L8 12 2.713 2.327h11.07zM8 12l-4.567 8.36h9.134L17.134 12 12.567 3.64H3.433L8 12z"/></svg>
+          </div>
+          <span class="text-sm font-bold text-gray-400">IRONPEAK РЕНОВАЦИЯ</span>
+        </div>
+        <div class="text-gray-600 text-xs text-center">
+          © 2026 Ironpeak Renovations. Все права защищены. Лицензия и страховка. СРО №12345.67890
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-gray-500 hover:text-accent-400 transition-colors text-xs font-medium">Конфиденциальность</a>
+          <a href="#" class="text-gray-500 hover:text-accent-400 transition-colors text-xs font-medium">Условия</a>
+          <a href="#" class="text-gray-500 hover:text-accent-400 transition-colors text-xs font-medium">Карьера</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== МОДАЛЬНОЕ ОКНО УСПЕХА ========== -->
+  <div id="successModal" class="fixed inset-0 z-[100] hidden">
+    <div class="success-overlay absolute inset-0" id="modalOverlay"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-6">
+      <div class="bg-charcoal-800 border border-charcoal-600 p-10 max-w-md w-full text-center relative animate-slide-up">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-accent-400"></div>
+        <div class="w-20 h-20 bg-accent-400 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-10 h-10 text-charcoal-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+        </div>
+        <h3 class="text-2xl font-black text-white mb-3">ЗАЯВКА ОТПРАВЛЕНА</h3>
+        <p class="text-gray-400 leading-relaxed mb-8">Спасибо за обращение. Наша команда изучит детали вашего проекта и ответит в течение 24 часов с персональной оценкой.</p>
+        <div class="bg-charcoal-900 border border-charcoal-600/50 p-4 mb-8">
+          <div class="text-accent-400 text-xs font-bold tracking-wider uppercase mb-1">Что происходит дальше</div>
+          <div class="text-gray-500 text-sm">1. Мы анализируем объём проекта<br />2. Старший сметчик связывается с вами<br />3. Назначаем бесплатный выезд на объект</div>
+        </div>
+        <button id="closeModal" class="bg-accent-400 text-charcoal-900 font-bold px-8 py-3 text-sm tracking-wider uppercase hover:bg-accent-500 transition-all">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== СКРИПТЫ ========== -->
+  <script>
+    (function() {
+      var mobileBtn = document.getElementById('mobileMenuBtn');
+      var mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      var successModal = document.getElementById('successModal');
+      var modalOverlay = document.getElementById('modalOverlay');
+      var closeModalBtn = document.getElementById('closeModal');
+
+      function showSuccess() {
+        successModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function hideSuccess() {
+        successModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      closeModalBtn.addEventListener('click', hideSuccess);
+      modalOverlay.addEventListener('click', hideSuccess);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') hideSuccess();
+      });
+
+      function handleSubmit(form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          var btn = form.querySelector('button[type="submit"]');
+          var origText = btn.textContent;
+          btn.disabled = true;
+          btn.textContent = 'ОТПРАВКА...';
+
+          var data = new FormData(form);
+
+          fetch(form.action, {
+            method: 'POST',
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          }).then(function(response) {
+            if (response.ok) {
+              form.reset();
+              showSuccess();
+            } else {
+              alert('Произошла ошибка. Пожалуйста, попробуйте снова или позвоните нам: +7 (495) 555-01-42.');
+            }
+          }).catch(function() {
+            alert('Ошибка сети. Проверьте подключение и попробуйте снова.');
+          }).finally(function() {
+            btn.disabled = false;
+            btn.textContent = origText;
+          });
+        });
+      }
+
+      handleSubmit(document.getElementById('heroForm'));
+      handleSubmit(document.getElementById('contactForm'));
+
+      var navbar = document.querySelector('nav');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          navbar.classList.add('shadow-2xl');
+        } else {
+          navbar.classList.remove('shadow-2xl');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
